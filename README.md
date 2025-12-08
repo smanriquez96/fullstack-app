@@ -159,7 +159,7 @@ VITE_API_URL=http://localhost:8000  # or http://localhost:3001 for Express
 
 ### Backend - FastAPI (fastapi-app/.env)
 ```env
-DATABASE_URL=postgresql://user:password@localhost:5432/appdb
+DATABASE_URL=postgresql://user:password@localhost:5433/appdb
 SECRET_KEY=your-secret-key-here
 CORS_ORIGINS=http://localhost:3000,http://localhost:5173
 ```
@@ -167,7 +167,7 @@ CORS_ORIGINS=http://localhost:3000,http://localhost:5173
 ### Backend - Express (express-app/.env)
 ```env
 PORT=3001
-DATABASE_URL=postgresql://user:password@localhost:5432/appdb
+DATABASE_URL=postgresql://user:password@localhost:5433/appdb
 SECRET_KEY=your-secret-key-here
 CORS_ORIGINS=http://localhost:3000,http://localhost:5173
 NODE_ENV=development
@@ -183,7 +183,7 @@ This project includes a complete Docker Compose setup with all services configur
 - **vue-frontend** (Vue 3) - Port 5173
 - **fastapi-backend** - Port 8000
 - **express-backend** - Port 3001
-- **postgres** - Port 5432
+- **postgres** - Port 5433
 - **redis** - Port 6379 (optional, for caching)
 
 ### Quick Start with Docker
@@ -222,7 +222,7 @@ Once running, access the services at:
 - Vue Frontend: http://localhost:5173
 - FastAPI Backend: http://localhost:8000
 - Express Backend: http://localhost:3001
-- PostgreSQL: localhost:5432
+- PostgreSQL: localhost:5433
 - Redis: localhost:6379
 
 ## Next Steps
@@ -242,7 +242,7 @@ Once running, access the services at:
 | Vue Frontend | 5173 | Vue 3 application |
 | FastAPI Backend | 8000 | Python API server |
 | Express Backend | 3001 | Node.js API server |
-| PostgreSQL | 5432 | Database |
+| PostgreSQL | 5433 | Database |
 | Redis | 6379 | Cache/Session store |
 
 ## Development Tips
