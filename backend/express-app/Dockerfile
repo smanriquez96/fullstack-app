@@ -1,21 +1,3 @@
-# Build stage
-FROM node:24-alpine AS builder
-
-WORKDIR /app
-
-# Copy package files
-COPY package*.json ./
-
-# Install all dependencies (including devDependencies for building)
-RUN npm ci
-
-# Copy source files
-COPY . .
-
-# Build TypeScript
-RUN npm run build
-
-# Production stage
 FROM node:24-alpine
 
 WORKDIR /app
@@ -23,13 +5,13 @@ WORKDIR /app
 # Copy package files
 COPY package*.json ./
 
-# Install only production dependencies
-RUN npm ci --omit=dev && npm cache clean --force
+# Install all dependencies (including devDependencies for development)
+RUN npm install
 
-# Copy built files from builder stage
-COPY --from=builder /app/dist ./dist
+# Copy source files
+COPY . .
 
-EXPOSE 3000
+EXPOSE 3001
 
-# Start production server
-CMD ["npm", "start"]
+# Start development server with hot reload
+CMD ["npm", "run", "dev"]
